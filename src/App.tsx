@@ -3,8 +3,9 @@ import {
   Calendar,
   Check,
   Flame,
+  Home,
+  Images,
   MapPin,
-  Menu,
   MessageCircle,
   Settings,
   Trees,
@@ -21,8 +22,22 @@ import {
 } from "./data/quintaData";
 import { CalendarioDisponibilidad } from "./components/CalendarioDisponibilidad";
 import { AdminModal } from "./components/AdminModal";
+import { CarruselMovil } from "./components/CarruselMovil";
 
 const BASE = import.meta.env.BASE_URL;
+
+const FOTOS_GALERIA = [
+  {
+    src: `${BASE}img/hero-quinta.jpg`,
+    alt: "Parque, pileta y quincho exterior",
+    etiqueta: "Pileta y parque de 3000 m²",
+  },
+  {
+    src: `${BASE}img/galeria-quincho.jpg`,
+    alt: "Quincho cubierto con parrilla y mesa",
+    etiqueta: "Quincho cubierto y parrilla",
+  },
+] as const;
 
 function LogoQuinta() {
   return (
@@ -65,14 +80,13 @@ function formatearFechaCorta(iso: string): string {
 }
 
 export default function App() {
-  const [mesIdx, setMesIdx] = useState(1); // Enero 2027 por defecto como en la referencia
+  const [mesIdx, setMesIdx] = useState(1); // Enero 2027 por defecto
   const [reservadas, setReservadas] = useState<Set<string>>(
     () => new Set(RESERVADAS_INICIALES),
   );
   const [seleccionadas, setSeleccionadas] = useState<Set<string>>(() => new Set());
   const [tarifaDia, setTarifaDia] = useState(QUINTA_CONFIG.tarifaDiaInicial);
   const [tarifaFinde, setTarifaFinde] = useState(QUINTA_CONFIG.tarifaFindeInicial);
-  const [menuAbierto, setMenuAbierto] = useState(false);
   const [adminAbierto, setAdminAbierto] = useState(false);
   const [fotoLightbox, setFotoLightbox] = useState<string | null>(null);
 
@@ -117,10 +131,10 @@ export default function App() {
   }, [fechasOrdenadas]);
 
   return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#1C241E]">
-      {/* HEADER */}
+    <div className="min-h-screen bg-[#FAF8F3] pb-16 text-[#1C241E] md:pb-0">
+      {/* HEADER (en móvil: logo y nombre centrados, sin botón Reservar; en PC: nav limpio) */}
       <header className="sticky top-0 z-40 border-b border-[#E7E2D8] bg-[#FAF8F3]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-3 sm:px-6 md:justify-between">
           <a href="#" className="flex items-center gap-2.5">
             <LogoQuinta />
             <span className="font-serif text-lg font-bold tracking-tight text-[#1C241E] sm:text-xl">
@@ -146,69 +160,15 @@ export default function App() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setAdminAbierto(true)}
-              className="hidden items-center gap-1.5 rounded-lg border border-[#E7E2D8] bg-white px-3 py-2 text-xs font-semibold text-[#3E4A40] transition hover:border-[#1F6E43] hover:text-[#1F6E43] sm:inline-flex"
-            >
-              <Settings className="h-3.5 w-3.5" />
-              Panel Dueño
-            </button>
-
-            <a
-              href={linkWhatsApp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-[#1F6E43] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#165332] sm:text-sm"
-            >
-              Reservar
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setMenuAbierto((v) => !v)}
-              aria-label="Abrir menú"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E7E2D8] bg-white text-[#1C241E] md:hidden"
-            >
-              {menuAbierto ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setAdminAbierto(true)}
+            className="hidden items-center gap-1.5 rounded-lg border border-[#E7E2D8] bg-white px-3 py-2 text-xs font-semibold text-[#3E4A40] transition hover:border-[#1F6E43] hover:text-[#1F6E43] md:inline-flex"
+          >
+            <Settings className="h-3.5 w-3.5" />
+            Panel Dueño
+          </button>
         </div>
-
-        {/* Menú móvil */}
-        {menuAbierto && (
-          <div className="border-t border-[#E7E2D8] bg-white px-4 py-3 md:hidden">
-            <div className="flex flex-col gap-2 text-sm font-medium text-[#3E4A40]">
-              <a href="#fotos" onClick={() => setMenuAbierto(false)} className="py-1.5">
-                Fotos
-              </a>
-              <a href="#comodidades" onClick={() => setMenuAbierto(false)} className="py-1.5">
-                Comodidades
-              </a>
-              <a href="#calendario" onClick={() => setMenuAbierto(false)} className="py-1.5">
-                Calendario
-              </a>
-              <a href="#precios" onClick={() => setMenuAbierto(false)} className="py-1.5">
-                Precios
-              </a>
-              <a href="#contacto" onClick={() => setMenuAbierto(false)} className="py-1.5">
-                Contacto
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuAbierto(false);
-                  setAdminAbierto(true);
-                }}
-                className="mt-1 flex items-center gap-2 rounded-lg border border-[#E7E2D8] bg-[#FAF8F3] px-3 py-2 text-left text-xs font-semibold text-[#1F6E43]"
-              >
-                <Settings className="h-3.5 w-3.5" />
-                Abrir Panel Dueño (Demo)
-              </button>
-            </div>
-          </div>
-        )}
       </header>
 
       {/* HERO CON FOTO DE FONDO */}
@@ -326,7 +286,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* GALERÍA DE FOTOS */}
+      {/* GALERÍA DE FOTOS (carrusel automático + swipe en móvil, grilla en PC) */}
       <section id="fotos" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -340,43 +300,55 @@ export default function App() {
           <p className="text-xs text-[#6B746C]">Tocá cualquier foto para ampliarla</p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          <button
-            type="button"
-            onClick={() => setFotoLightbox(`${BASE}img/hero-quinta.jpg`)}
-            className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#E7E2D8] bg-white text-left shadow-sm"
-          >
-            <img
-              src={`${BASE}img/hero-quinta.jpg`}
-              alt="Parque, pileta y quincho exterior"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span className="absolute bottom-3 left-3 rounded-lg bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
-              Pileta y parque de 3000 m²
-            </span>
-          </button>
+        {/* Móvil: carrusel deslizante automático */}
+        <CarruselMovil
+          items={FOTOS_GALERIA}
+          label="Fotos de la Quinta"
+          intervaloMs={3500}
+          renderItem={(foto) => (
+            <button
+              type="button"
+              onClick={() => setFotoLightbox(foto.src)}
+              className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E7E2D8] bg-white text-left shadow-sm"
+            >
+              <img
+                src={foto.src}
+                alt={foto.alt}
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute bottom-3 left-3 rounded-lg bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
+                {foto.etiqueta}
+              </span>
+            </button>
+          )}
+        />
 
-          <button
-            type="button"
-            onClick={() => setFotoLightbox(`${BASE}img/galeria-quincho.jpg`)}
-            className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#E7E2D8] bg-white text-left shadow-sm"
-          >
-            <img
-              src={`${BASE}img/galeria-quincho.jpg`}
-              alt="Quincho cubierto con parrilla y mesa"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <span className="absolute bottom-3 left-3 rounded-lg bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
-              Quincho cubierto y parrilla
-            </span>
-          </button>
+        {/* PC: grilla */}
+        <div className="hidden gap-4 md:grid md:grid-cols-2">
+          {FOTOS_GALERIA.map((foto) => (
+            <button
+              key={foto.src}
+              type="button"
+              onClick={() => setFotoLightbox(foto.src)}
+              className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#E7E2D8] bg-white text-left shadow-sm"
+            >
+              <img
+                src={foto.src}
+                alt={foto.alt}
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <span className="absolute bottom-3 left-3 rounded-lg bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
+                {foto.etiqueta}
+              </span>
+            </button>
+          ))}
         </div>
       </section>
 
-      {/* COMODIDADES */}
+      {/* COMODIDADES (carrusel automático + swipe en móvil, grilla en PC) */}
       <section
         id="comodidades"
-        className="border-y border-[#E7E2D8] bg-[#F3EFE6]/60 py-16"
+        className="scroll-mt-20 border-y border-[#E7E2D8] bg-[#F3EFE6]/60 py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-8">
@@ -388,7 +360,24 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Móvil: carrusel deslizante automático */}
+          <CarruselMovil
+            items={COMODIDADES_EXTRA}
+            label="Comodidades Incluidas"
+            intervaloMs={3000}
+            renderItem={(c) => (
+              <div className="rounded-2xl border border-[#E7E2D8] bg-white p-5 shadow-xs">
+                <div className="mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E9F5EE] text-[#1F6E43]">
+                  <Check className="h-4 w-4" />
+                </div>
+                <h3 className="font-semibold text-[#1C241E]">{c.titulo}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#5A635C]">{c.desc}</p>
+              </div>
+            )}
+          />
+
+          {/* PC: grilla */}
+          <div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3">
             {COMODIDADES_EXTRA.map((c) => (
               <div
                 key={c.titulo}
@@ -456,15 +445,15 @@ export default function App() {
         </div>
       </section>
 
-      {/* FOOTER / CONTACTO */}
+      {/* FOOTER / CONTACTO (sin bloque "Consultas y Administración") */}
       <footer id="contacto" className="border-t border-[#E7E2D8] bg-[#1C241E] text-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2">
           <div>
             <div className="flex items-center gap-2.5">
               <LogoQuinta />
               <span className="font-serif text-lg font-bold">{QUINTA_CONFIG.nombre}</span>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-white/75">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">
               Alquiler por día o fin de semana con pileta, quincho equipado y parque exclusivo.
             </p>
           </div>
@@ -479,34 +468,47 @@ export default function App() {
               Dirección exacta se comparte al confirmar visita o reserva.
             </p>
           </div>
-
-          <div className="text-sm">
-            <h3 className="font-semibold text-white">Consultas y Administración</h3>
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              <a
-                href={linkWhatsApp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#25A55A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E8A4B]"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                WhatsApp
-              </a>
-              <button
-                type="button"
-                onClick={() => setAdminAbierto(true)}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white/90 hover:border-white/50"
-              >
-                <Settings className="h-3.5 w-3.5" />
-                Panel Dueño (Demo)
-              </button>
-            </div>
-          </div>
         </div>
         <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-white/55">
           Demo web para alquiler de quintas · {QUINTA_CONFIG.nombre}
         </div>
       </footer>
+
+      {/* BARRA INFERIOR FIJA EN MÓVIL */}
+      <nav
+        aria-label="Navegación móvil"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[#E7E2D8] bg-[#FAF8F3]/95 py-1.5 backdrop-blur-md md:hidden"
+      >
+        <a
+          href="#"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-[#475249] hover:text-[#1F6E43]"
+        >
+          <Home className="h-4 w-4" />
+          Inicio
+        </a>
+        <a
+          href="#fotos"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-[#475249] hover:text-[#1F6E43]"
+        >
+          <Images className="h-4 w-4" />
+          Fotos
+        </a>
+        <a
+          href="#calendario"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-[#1F6E43]"
+        >
+          <Calendar className="h-4 w-4" />
+          Calendario
+        </a>
+        <button
+          type="button"
+          onClick={() => setAdminAbierto(true)}
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-[#475249] hover:text-[#1F6E43]"
+        >
+          <Settings className="h-4 w-4" />
+          Panel
+        </button>
+      </nav>
 
       {/* LIGHTBOX DE FOTOS */}
       {fotoLightbox && (
