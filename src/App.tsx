@@ -191,9 +191,9 @@ export default function App() {
         <img
           src={`${BASE}img/hero-quinta.jpg`}
           alt="Quinta El Descanso con pileta, quincho y parque"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-90"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07050D]/95 via-[#160A2B]/75 to-[#07050D]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07050D]/80 via-[#160A2B]/35 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07050D] to-transparent" />
 
         <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-14 sm:px-6 sm:pb-36 sm:pt-20">
