@@ -84,7 +84,9 @@ export function CarruselMovil<T>({
               }}
               aria-label={`Ir a elemento ${idx + 1}`}
               className={`h-2 rounded-full transition-all ${
-                idx === activo ? "w-5 bg-[#1F6E43]" : "w-2 bg-[#CFC8BA]"
+                idx === activo
+                  ? "w-5 bg-gradient-to-r from-[#FF2E93] to-[#A855F7]"
+                  : "w-2 bg-[#3A245E]"
               }`}
             />
           ))}

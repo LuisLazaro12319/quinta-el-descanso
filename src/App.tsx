@@ -7,6 +7,7 @@ import {
   Images,
   MapPin,
   Settings,
+  Sparkles,
   Trees,
   Waves,
   Wifi,
@@ -51,7 +52,7 @@ function LogoQuinta() {
   return (
     <svg
       viewBox="0 0 36 36"
-      className="h-8 w-8 shrink-0 text-[#1F6E43]"
+      className="h-8 w-8 shrink-0 text-[#FF2E93] drop-shadow-[0_0_8px_rgba(255,46,147,0.65)]"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.9"
@@ -71,13 +72,13 @@ function LogoQuinta() {
 function IconoComodidad({ id }: { id: string }) {
   switch (id) {
     case "pileta":
-      return <Waves className="h-4 w-4 text-[#1F6E43]" />;
+      return <Waves className="h-4 w-4 text-[#FF4DA6]" />;
     case "quincho":
-      return <Flame className="h-4 w-4 text-[#1F6E43]" />;
+      return <Flame className="h-4 w-4 text-[#C084FC]" />;
     case "parque":
-      return <Trees className="h-4 w-4 text-[#1F6E43]" />;
+      return <Trees className="h-4 w-4 text-[#FF4DA6]" />;
     default:
-      return <Wifi className="h-4 w-4 text-[#1F6E43]" />;
+      return <Wifi className="h-4 w-4 text-[#C084FC]" />;
   }
 }
 
@@ -139,28 +140,37 @@ export default function App() {
   }, [fechasOrdenadas]);
 
   return (
-    <div className="min-h-screen bg-[#FAF8F3] pb-16 text-[#1C241E] md:pb-0">
-      {/* HEADER (en móvil: logo y nombre centrados, sin botón Reservar; en PC: nav limpio) */}
-      <header className="sticky top-0 z-40 border-b border-[#E7E2D8] bg-[#FAF8F3]/95 backdrop-blur-md">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#07050D] pb-16 text-white md:pb-0">
+      {/* Resplandores neón de fondo */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="absolute -left-32 top-24 h-80 w-80 rounded-full bg-[#FF2E93]/15 blur-[120px]" />
+        <div className="absolute -right-32 top-72 h-96 w-96 rounded-full bg-[#9D4EDD]/20 blur-[130px]" />
+      </div>
+
+      {/* HEADER */}
+      <header className="sticky top-0 z-40 border-b border-[#2D1E47] bg-[#07050D]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-3 sm:px-6 md:justify-between">
           <a href="#" className="flex items-center gap-2.5">
             <LogoQuinta />
-            <span className="font-serif text-lg font-bold tracking-tight text-[#1C241E] sm:text-xl">
-              {QUINTA_CONFIG.nombre}
+            <span className="font-serif text-lg font-bold tracking-tight text-white sm:text-xl">
+              Quinta{" "}
+              <span className="bg-gradient-to-r from-[#FF2E93] to-[#C084FC] bg-clip-text text-transparent">
+                El Descanso
+              </span>
             </span>
           </a>
 
-          <nav className="hidden items-center gap-6 text-sm font-medium text-[#475249] md:flex">
-            <a href="#fotos" className="transition hover:text-[#1F6E43]">
+          <nav className="hidden items-center gap-6 text-sm font-medium text-[#C4B5FD] md:flex">
+            <a href="#fotos" className="transition hover:text-[#FF4DA6]">
               Fotos
             </a>
-            <a href="#comodidades" className="transition hover:text-[#1F6E43]">
+            <a href="#comodidades" className="transition hover:text-[#FF4DA6]">
               Comodidades
             </a>
-            <a href="#calendario" className="transition hover:text-[#1F6E43]">
+            <a href="#calendario" className="transition hover:text-[#FF4DA6]">
               Calendario
             </a>
-            <a href="#precios" className="transition hover:text-[#1F6E43]">
+            <a href="#precios" className="transition hover:text-[#FF4DA6]">
               Precios
             </a>
           </nav>
@@ -168,7 +178,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setAdminAbierto(true)}
-            className="hidden items-center gap-1.5 rounded-lg border border-[#E7E2D8] bg-white px-3 py-2 text-xs font-semibold text-[#3E4A40] transition hover:border-[#1F6E43] hover:text-[#1F6E43] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-[#43296F] bg-[#160F26] px-3 py-2 text-xs font-semibold text-[#E9D5FF] transition hover:border-[#FF2E93] hover:text-[#FF4DA6] md:inline-flex"
           >
             <Settings className="h-3.5 w-3.5" />
             Panel Dueño
@@ -177,21 +187,29 @@ export default function App() {
       </header>
 
       {/* HERO CON FOTO DE FONDO */}
-      <section className="relative overflow-hidden bg-[#1D2B20]">
+      <section className="relative overflow-hidden bg-[#0D0717]">
         <img
           src={`${BASE}img/hero-quinta.jpg`}
           alt="Quinta El Descanso con pileta, quincho y parque"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07050D]/95 via-[#160A2B]/75 to-[#07050D]/40" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07050D] to-transparent" />
 
         <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-14 sm:px-6 sm:pb-36 sm:pt-20">
           <div className="max-w-xl">
-            <h1 className="font-serif text-3xl font-bold leading-tight text-white sm:text-5xl">
-              Alquiler de Quinta por Día o Fin de Semana
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF2E93]/40 bg-[#FF2E93]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FF7AB8] shadow-[0_0_20px_rgba(255,46,147,0.3)]">
+              <Sparkles className="h-3.5 w-3.5" />
+              Eventos · Pool Party · Fines de semana
+            </span>
+            <h1 className="mt-4 font-serif text-3xl font-bold leading-tight text-white sm:text-5xl">
+              Alquiler de Quinta por{" "}
+              <span className="bg-gradient-to-r from-[#FF2E93] via-[#F472B6] to-[#A855F7] bg-clip-text text-transparent">
+                Día o Fin de Semana
+              </span>
             </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/90 sm:text-base">
-              Disfrutá del aire libre y el descanso en Buenos Aires. Quincho, pileta y parque exclusivo.
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#E9D5FF]/90 sm:text-base">
+              Viví tu fiesta, cumple o descanso en Buenos Aires. Quincho equipado, pileta y parque exclusivo.
             </p>
           </div>
         </div>
@@ -214,15 +232,15 @@ export default function App() {
             />
           </div>
 
-          {/* Tarjeta lateral de comodidades, tarifas y WhatsApp */}
-          <div className="rounded-2xl border border-[#E7E2D8] bg-[#F3EFE6] p-5 shadow-xl shadow-black/5 sm:p-6 lg:col-span-5">
-            <div className="grid grid-cols-1 gap-3 border-b border-[#E0DACD] pb-5 sm:grid-cols-2">
+          {/* Tarjeta lateral futurista neón */}
+          <div className="rounded-2xl border border-[#3B2362] bg-[#130D22]/95 p-5 shadow-[0_0_40px_rgba(255,46,147,0.16)] backdrop-blur-md sm:p-6 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-3 border-b border-[#2A1B47] pb-5 sm:grid-cols-2">
               {COMODIDADES_PRINCIPALES.map((item) => (
                 <div key={item.id} className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white shadow-xs">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#3D2566] bg-[#1D1333] shadow-[0_0_12px_rgba(168,85,247,0.2)]">
                     <IconoComodidad id={item.id} />
                   </span>
-                  <span className="text-sm font-medium text-[#2A332B]">
+                  <span className="text-sm font-medium text-[#F3E8FF]">
                     {item.titulo}
                   </span>
                 </div>
@@ -231,22 +249,22 @@ export default function App() {
 
             <div className="space-y-2.5 py-5 text-sm">
               <div className="flex items-baseline justify-between">
-                <span className="text-[#4F5A51]">Tarifa por día:</span>
-                <span className="text-base font-bold text-[#1C241E]">
+                <span className="text-[#C4B5FD]">Tarifa por día:</span>
+                <span className="text-base font-bold text-white">
                   {formatARS(tarifaDia)}
                 </span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="text-[#4F5A51]">Fin de semana:</span>
-                <span className="text-base font-bold text-[#1C241E]">
+                <span className="text-[#C4B5FD]">Fin de semana:</span>
+                <span className="bg-gradient-to-r from-[#FF4DA6] to-[#C084FC] bg-clip-text text-base font-extrabold text-transparent">
                   {formatARS(tarifaFinde)}
                 </span>
               </div>
             </div>
 
             {fechasOrdenadas.length > 0 && (
-              <div className="mb-4 rounded-xl border border-[#1F6E43]/25 bg-white px-3.5 py-2.5 text-xs">
-                <div className="flex items-center justify-between font-semibold text-[#1F6E43]">
+              <div className="mb-4 rounded-xl border border-[#FF2E93]/40 bg-[#FF2E93]/10 px-3.5 py-2.5 text-xs">
+                <div className="flex items-center justify-between font-semibold text-[#FF7AB8]">
                   <span>
                     {fechasOrdenadas.length}{" "}
                     {fechasOrdenadas.length === 1 ? "fecha elegida" : "fechas elegidas"}
@@ -254,12 +272,12 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setSeleccionadas(new Set())}
-                    className="text-[11px] underline hover:text-[#165332]"
+                    className="text-[11px] underline hover:text-white"
                   >
                     Limpiar
                   </button>
                 </div>
-                <p className="mt-1 text-[#4F5A51]">
+                <p className="mt-1 text-[#F3E8FF]">
                   {fechasOrdenadas.map(formatearFechaCorta).join(" · ")}
                 </p>
               </div>
@@ -269,31 +287,34 @@ export default function App() {
               href={linkWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25A55A] px-5 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#1E8A4B]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF2E93] to-[#9D4EDD] px-5 py-3.5 text-sm font-bold text-white shadow-[0_0_24px_rgba(255,46,147,0.5)] transition hover:opacity-90"
             >
               <LogoWhatsApp />
               Consultar y Reservar por WhatsApp
             </a>
 
-            <p className="mt-3 text-center text-[11px] text-[#6B746C]">
+            <p className="mt-3 text-center text-[11px] text-[#A78BFA]">
               Tocá los días en verde del calendario para consultar fechas puntuales.
             </p>
           </div>
         </div>
       </section>
 
-      {/* GALERÍA DE FOTOS (carrusel automático + swipe en móvil, grilla en PC) */}
-      <section id="fotos" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+      {/* GALERÍA DE FOTOS */}
+      <section id="fotos" className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1F6E43]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF4DA6]">
               Recorré el lugar
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-[#1C241E] sm:text-3xl">
-              Fotos de la Quinta
+            <h2 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
+              Fotos de la{" "}
+              <span className="bg-gradient-to-r from-[#FF2E93] to-[#C084FC] bg-clip-text text-transparent">
+                Quinta
+              </span>
             </h2>
           </div>
-          <p className="text-xs text-[#6B746C]">Tocá cualquier foto para ampliarla</p>
+          <p className="text-xs text-[#A78BFA]">Tocá cualquier foto para ampliarla</p>
         </div>
 
         {/* Móvil: carrusel deslizante automático */}
@@ -305,14 +326,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => setFotoLightbox(foto.src)}
-              className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E7E2D8] bg-white text-left shadow-sm"
+              className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#3B2362] bg-[#110C1E] text-left shadow-lg"
             >
               <img
                 src={foto.src}
                 alt={foto.alt}
                 className="h-full w-full object-cover"
               />
-              <span className="absolute bottom-3 left-3 rounded-lg bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
+              <span className="absolute bottom-3 left-3 rounded-lg border border-[#FF2E93]/40 bg-black/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
                 {foto.etiqueta}
               </span>
             </button>
@@ -326,14 +347,14 @@ export default function App() {
               key={foto.src}
               type="button"
               onClick={() => setFotoLightbox(foto.src)}
-              className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#E7E2D8] bg-white text-left shadow-sm"
+              className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#3B2362] bg-[#110C1E] text-left shadow-[0_0_25px_rgba(157,78,221,0.15)] transition hover:border-[#FF2E93]"
             >
               <img
                 src={foto.src}
                 alt={foto.alt}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-              <span className="absolute bottom-3 left-3 rounded-lg bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
+              <span className="absolute bottom-3 left-3 rounded-lg border border-[#FF2E93]/40 bg-black/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
                 {foto.etiqueta}
               </span>
             </button>
@@ -341,18 +362,21 @@ export default function App() {
         </div>
       </section>
 
-      {/* COMODIDADES (carrusel automático + swipe en móvil, grilla en PC) */}
+      {/* COMODIDADES */}
       <section
         id="comodidades"
-        className="scroll-mt-20 border-y border-[#E7E2D8] bg-[#F3EFE6]/60 py-16"
+        className="relative z-10 scroll-mt-20 border-y border-[#2A1B47] bg-[#0D0818] py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1F6E43]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF4DA6]">
               Todo equipado
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-[#1C241E] sm:text-3xl">
-              Comodidades Incluidas
+            <h2 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
+              Comodidades{" "}
+              <span className="bg-gradient-to-r from-[#FF2E93] to-[#C084FC] bg-clip-text text-transparent">
+                Incluidas
+              </span>
             </h2>
           </div>
 
@@ -362,12 +386,12 @@ export default function App() {
             label="Comodidades Incluidas"
             intervaloMs={3000}
             renderItem={(c) => (
-              <div className="rounded-2xl border border-[#E7E2D8] bg-white p-5 shadow-xs">
-                <div className="mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E9F5EE] text-[#1F6E43]">
+              <div className="rounded-2xl border border-[#342056] bg-[#140E24] p-5">
+                <div className="mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FF2E93]/20 text-[#FF4DA6] ring-1 ring-[#FF2E93]/40">
                   <Check className="h-4 w-4" />
                 </div>
-                <h3 className="font-semibold text-[#1C241E]">{c.titulo}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#5A635C]">{c.desc}</p>
+                <h3 className="font-semibold text-white">{c.titulo}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#C4B5FD]">{c.desc}</p>
               </div>
             )}
           />
@@ -377,13 +401,13 @@ export default function App() {
             {COMODIDADES_EXTRA.map((c) => (
               <div
                 key={c.titulo}
-                className="rounded-2xl border border-[#E7E2D8] bg-white p-5 shadow-xs"
+                className="rounded-2xl border border-[#342056] bg-[#140E24] p-5 transition hover:border-[#FF2E93]/60"
               >
-                <div className="mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#E9F5EE] text-[#1F6E43]">
+                <div className="mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FF2E93]/20 text-[#FF4DA6] ring-1 ring-[#FF2E93]/40">
                   <Check className="h-4 w-4" />
                 </div>
-                <h3 className="font-semibold text-[#1C241E]">{c.titulo}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#5A635C]">{c.desc}</p>
+                <h3 className="font-semibold text-white">{c.titulo}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#C4B5FD]">{c.desc}</p>
               </div>
             ))}
           </div>
@@ -391,81 +415,84 @@ export default function App() {
       </section>
 
       {/* PRECIOS Y CONDICIONES */}
-      <section id="precios" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+      <section id="precios" className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
         <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1F6E43]">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF4DA6]">
             Valores claros
           </p>
-          <h2 className="mt-1 font-serif text-2xl font-bold text-[#1C241E] sm:text-3xl">
-            Tarifas y Horarios
+          <h2 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
+            Tarifas y{" "}
+            <span className="bg-gradient-to-r from-[#FF2E93] to-[#C084FC] bg-clip-text text-transparent">
+              Horarios
+            </span>
           </h2>
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
-          <div className="rounded-2xl border border-[#E7E2D8] bg-white p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#1F6E43]">
+          <div className="rounded-2xl border border-[#342056] bg-[#120C20] p-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#C084FC]">
               Día completo
             </p>
-            <p className="mt-2 font-serif text-2xl font-bold text-[#1C241E]">
+            <p className="mt-2 font-serif text-2xl font-bold text-white">
               {formatARS(tarifaDia)}
             </p>
-            <p className="mt-2 text-sm text-[#5A635C]">
+            <p className="mt-2 text-sm text-[#C4B5FD]">
               Uso exclusivo de {QUINTA_CONFIG.horarioCheckIn} a {QUINTA_CONFIG.horarioCheckOut}.{" "}
               {QUINTA_CONFIG.capacidadDia}.
             </p>
           </div>
 
-          <div className="rounded-2xl border-2 border-[#1F6E43] bg-white p-6 shadow-md">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#1F6E43]">
+          <div className="rounded-2xl border-2 border-[#FF2E93] bg-[#170E29] p-6 shadow-[0_0_30px_rgba(255,46,147,0.22)]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#FF4DA6]">
               Fin de semana (Sáb y Dom)
             </p>
-            <p className="mt-2 font-serif text-2xl font-bold text-[#1C241E]">
+            <p className="mt-2 font-serif text-2xl font-bold text-white">
               {formatARS(tarifaFinde)}
             </p>
-            <p className="mt-2 text-sm text-[#5A635C]">
+            <p className="mt-2 text-sm text-[#E9D5FF]">
               Ingreso sábado 10:00 hs hasta domingo 19:00 hs. {QUINTA_CONFIG.capacidadPernocte}.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#E7E2D8] bg-[#F3EFE6] p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#1F6E43]">
+          <div className="rounded-2xl border border-[#342056] bg-[#120C20] p-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#C084FC]">
               Reserva con seña
             </p>
-            <p className="mt-2 font-serif text-2xl font-bold text-[#1C241E]">
+            <p className="mt-2 font-serif text-2xl font-bold text-white">
               50% para congelar fecha
             </p>
-            <p className="mt-2 text-sm text-[#5A635C]">
+            <p className="mt-2 text-sm text-[#C4B5FD]">
               Saldo restante al ingresar. El calendario se actualiza en el momento de confirmar la seña.
             </p>
           </div>
         </div>
       </section>
 
-      {/* FOOTER / CONTACTO (sin bloque "Consultas y Administración") */}
-      <footer id="contacto" className="border-t border-[#E7E2D8] bg-[#1C241E] text-white">
+      {/* FOOTER */}
+      <footer id="contacto" className="relative z-10 border-t border-[#2A1B47] bg-[#050309] text-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2">
           <div>
             <div className="flex items-center gap-2.5">
               <LogoQuinta />
               <span className="font-serif text-lg font-bold">{QUINTA_CONFIG.nombre}</span>
             </div>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">
-              Alquiler por día o fin de semana con pileta, quincho equipado y parque exclusivo.
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#C4B5FD]/80">
+              Alquiler por día, fiesta o fin de semana con pileta, quincho equipado y parque exclusivo.
             </p>
           </div>
 
           <div className="text-sm">
             <h3 className="font-semibold text-white">Ubicación</h3>
-            <p className="mt-2 flex items-center gap-2 text-white/80">
-              <MapPin className="h-4 w-4 text-[#4ADE80]" />
+            <p className="mt-2 flex items-center gap-2 text-[#E9D5FF]">
+              <MapPin className="h-4 w-4 text-[#FF4DA6]" />
               {QUINTA_CONFIG.ubicacion}
             </p>
-            <p className="mt-2 text-white/65">
+            <p className="mt-2 text-[#A78BFA]/80">
               Dirección exacta se comparte al confirmar visita o reserva.
             </p>
           </div>
         </div>
-        <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-white/55">
+        <div className="border-t border-[#1F1436] px-4 py-4 text-center text-xs text-[#A78BFA]/60">
           Demo web para alquiler de quintas · {QUINTA_CONFIG.nombre}
         </div>
       </footer>
@@ -473,25 +500,25 @@ export default function App() {
       {/* BARRA INFERIOR FIJA EN MÓVIL */}
       <nav
         aria-label="Navegación móvil"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[#E7E2D8] bg-[#FAF8F3]/95 py-1.5 backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[#2D1E47] bg-[#0B0714]/95 py-1.5 backdrop-blur-md md:hidden"
       >
         <a
           href="#"
-          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-[#475249] hover:text-[#1F6E43]"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-[#C4B5FD] hover:text-[#FF4DA6]"
         >
           <Home className="h-4 w-4" />
           Inicio
         </a>
         <a
           href="#fotos"
-          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-[#475249] hover:text-[#1F6E43]"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-[#C4B5FD] hover:text-[#FF4DA6]"
         >
           <Images className="h-4 w-4" />
           Fotos
         </a>
         <a
           href="#calendario"
-          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-[#1F6E43]"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-bold text-[#FF4DA6]"
         >
           <Calendar className="h-4 w-4" />
           Calendario
@@ -499,7 +526,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => setAdminAbierto(true)}
-          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-[#475249] hover:text-[#1F6E43]"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium text-[#C4B5FD] hover:text-[#FF4DA6]"
         >
           <Settings className="h-4 w-4" />
           Panel
@@ -509,21 +536,21 @@ export default function App() {
       {/* LIGHTBOX DE FOTOS */}
       {fotoLightbox && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
           onClick={() => setFotoLightbox(null)}
         >
           <button
             type="button"
             onClick={() => setFotoLightbox(null)}
             aria-label="Cerrar foto"
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#FF2E93]/40 bg-[#160F26] text-white hover:border-[#FF2E93]"
           >
             <X className="h-5 w-5" />
           </button>
           <img
             src={fotoLightbox}
             alt="Vista ampliada"
-            className="max-h-[88vh] max-w-full rounded-xl object-contain"
+            className="max-h-[88vh] max-w-full rounded-xl border border-[#3B2362] object-contain"
             onClick={(e) => e.stopPropagation()}
           />
         </div>
